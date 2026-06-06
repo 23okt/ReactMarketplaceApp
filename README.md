@@ -1,50 +1,33 @@
-# Welcome to your Expo app 👋
+# 🛍️ MarketplaceApp - Redux & API Integration
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+MarketplaceApp adalah aplikasi _e-commerce_ berskala _intermediate_ yang mengonsumsi REST API eksternal dan menggunakan arsitektur Global State Management. Aplikasi ini menyimulasikan siklus penuh sebuah _marketplace_ mulai dari memuat daftar produk, manajemen keranjang, hingga proses _checkout_.
 
-## Get started
+## 🚀 Fitur Utama
 
-1. Install dependencies
+- **Konsumsi REST API:** Menarik data produk secara asinkron dari _FakeStoreAPI_ menggunakan Axios, lengkap dengan status _loading_ dan penanganan _error_.
+- **Global State Management:** Menggunakan Redux Toolkit (RTK) untuk memastikan data produk, status keranjang, dan riwayat pesanan tersinkronisasi di semua layar tanpa _prop-drilling_.
+- **Dynamic Routing:** Halaman detail produk yang dirender secara dinamis berdasarkan parameter `[id]` dari URL.
+- **Manajemen Keranjang (Cart):** Fitur penambahan barang, pengurangan kuantitas, penghapusan _item_, dan kalkulasi total harga secara otomatis.
+- **Checkout & Riwayat Pesanan (Order History):** Memindahkan data keranjang yang sukses dibayar ke dalam daftar riwayat pesanan (sebagai fondasi awal _database_ transaksi).
 
+## 🛠️ Teknologi yang Digunakan
+
+- **Framework:** React Native / Expo
+- **Bahasa:** TypeScript (`.tsx`)
+- **State Management:** Redux Toolkit (`@reduxjs/toolkit`, `react-redux`)
+- **HTTP Client:** Axios
+- **Routing:** Expo Router (Stack & Bottom Tabs)
+
+## 📂 Struktur Folder Utama
+
+- `/app`: Berisi aturan _routing_ UI, navigasi _Bottom Tabs_ `(tabs)`, dan rute dinamis `detail/[id].tsx`.
+- `/src/store`: Pusat konfigurasi Redux Store.
+- `/src/features`: Pemisahan logika _business/state_ (_Slice_) seperti `productSlice`, `cartSlice`, dan `orderSlice`.
+
+## 📦 Cara Instalasi dan Menjalankan Proyek
+
+1. **Clone repositori ini:**
    ```bash
-   npm install
+   git clone [https://github.com/username-kamu/MarketplaceApp.git](https://github.com/username-kamu/MarketplaceApp.git)
+   cd MarketplaceApp
    ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
